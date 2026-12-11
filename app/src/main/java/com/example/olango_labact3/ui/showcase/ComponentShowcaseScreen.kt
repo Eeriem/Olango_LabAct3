@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.olango_labact3.ui.components.KitButton
 import com.example.olango_labact3.ui.components.KitButtonStyle
 import com.example.olango_labact3.ui.components.KitCard
+import com.example.olango_labact3.ui.components.KitSearchBar
 import com.example.olango_labact3.ui.components.KitTextField
 import com.example.olango_labact3.ui.components.Status
 import com.example.olango_labact3.ui.components.StatusChip
@@ -35,6 +36,7 @@ fun ComponentShowcaseScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -54,6 +56,10 @@ fun ComponentShowcaseScreen(
                     enabled = dynamicSupported
                 )
             }
+            KitSearchBar(
+                value = searchQuery,
+                onValueChange = { searchQuery = it }
+            )
             KitTextField(
                 value = name,
                 onValueChange = { name = it },
